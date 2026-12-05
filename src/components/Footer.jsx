@@ -3,6 +3,7 @@
 // Toma los datos de perfil.js para no escribir nombres ni enlaces a mano aquí.
 
 import perfil from '../data/perfil.js'
+import SocialLink from './SocialLink.jsx'
 
 export default function Footer() {
   const { autores, institucion, anio } = perfil
@@ -22,24 +23,27 @@ export default function Footer() {
             </p>
           </section>
 
-          {/* Columna 2: enlaces de cada autor y de la universidad.
-              target="_blank" abre otra pestaña; rel="noopener noreferrer" es por seguridad. */}
+          {/* Columna 2: redes de cada autor y sitio de la universidad */}
           <section>
             <h2>Enlaces</h2>
             <ul className="footer__enlaces">
               {autores.map((autor) => (
-                <li key={autor.nombre}>
-                  {autor.nombre}:{' '}
-                  <a href={autor.github} target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>{' '}
-                  ·{' '}
-                  <a href={autor.linkedin} target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                  </a>
+                <li key={autor.nombre} className="footer__autor">
+                  <span>{autor.nombre}:</span>
+                  {/* Reutilizamos SocialLink; la prop "compacto" lo hace más pequeño para el pie */}
+                  {autor.redes.map((enlace) => (
+                    <SocialLink
+                      key={enlace.red}
+                      red={enlace.red}
+                      url={enlace.url}
+                      persona={autor.nombre}
+                      compacto
+                    />
+                  ))}
                 </li>
               ))}
               <li>
+                {/* target="_blank" abre otra pestaña; rel="noopener noreferrer" es por seguridad */}
                 <a href={institucion.sitioWeb} target="_blank" rel="noopener noreferrer">
                   Sitio web {institucion.sigla}
                 </a>
