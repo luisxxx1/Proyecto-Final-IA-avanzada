@@ -1,0 +1,286 @@
+/* =============================================================
+   global.css
+   Estilos globales del portafolio.
+   - Variables CSS: colores, fuentes y medidas en un solo lugar.
+   - Tema oscuro: solo reemplaza las variables, las reglas no cambian.
+   - Diseño responsive: se adapta a tablets y celulares con media queries.
+   ============================================================= */
+
+/* ---------- 1. Variables (tema claro, el de por defecto) ---------- */
+:root {
+  /* Colores */
+  --color-fondo: #f5f7fb;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2937;
+  --color-texto-suave: #4b5563;
+  --color-primario: #1d4ed8;
+  --color-primario-suave: #dbeafe;
+  --color-borde: #e5e7eb;
+
+  /* Fuentes del sistema: no hay que descargar nada y cargan rápido */
+  --fuente-base: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fuente-titulos: 'Segoe UI', system-ui, Roboto, Arial, sans-serif;
+  --fuente-codigo: ui-monospace, Consolas, monospace;
+
+  /* Medidas que se repiten en todo el sitio */
+  --ancho-maximo: 1100px;
+  --espacio: 1rem;
+  --radio: 10px;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --transicion: 0.2s ease;
+
+  color-scheme: light;
+}
+
+/* ---------- 2. Tema oscuro ---------- */
+/* PortfolioContext pone data-tema="oscuro" en <html>; aquí solo cambian los colores. */
+:root[data-tema='oscuro'] {
+  --color-fondo: #0f172a;
+  --color-superficie: #1e293b;
+  --color-texto: #e5e7eb;
+  --color-texto-suave: #94a3b8;
+  --color-primario: #60a5fa;
+  --color-primario-suave: #1e3a5f;
+  --color-borde: #334155;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  /* Hace que barras de desplazamiento y campos del navegador también sean oscuros */
+  color-scheme: dark;
+}
+
+/* ---------- 3. Base ---------- */
+/* border-box: el ancho incluye padding y borde, así las medidas son predecibles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Contorno visible al navegar con teclado (accesibilidad) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+/* ---------- 4. Estructura general ---------- */
+/* .app ocupa toda la pantalla para que el footer quede abajo aunque haya poco contenido */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Centra el contenido y limita su ancho en pantallas grandes */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin-inline: auto;
+  padding-inline: var(--espacio);
+}
+
+/* El área de las páginas crece y empuja el footer hacia abajo */
+.contenido {
+  flex: 1;
+  padding-block: calc(var(--espacio) * 2);
+}
+
+/* ---------- 5. Navbar ---------- */
+/* sticky: la barra queda fija arriba al hacer scroll */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  box-shadow: var(--sombra);
+}
+
+.navbar__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio);
+  min-height: 64px;
+}
+
+.navbar__marca {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.navbar__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__enlaces a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radio);
+  color: var(--color-texto-suave);
+  text-decoration: none;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+/* "active" la pone NavLink en el enlace de la página actual */
+.navbar__enlaces a:hover,
+.navbar__enlaces a.active {
+  color: var(--color-primario);
+  background-color: var(--color-primario-suave);
+}
+
+.navbar__enlaces a.active {
+  font-weight: 600;
+}
+
+.navbar__tema {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  color: var(--color-texto);
+  background-color: transparent;
+  transition: border-color var(--transicion);
+}
+
+.navbar__tema:hover {
+  border-color: var(--color-primario);
+}
+
+/* ---------- 6. Header (encabezado de cada página) ---------- */
+.encabezado {
+  margin-bottom: calc(var(--espacio) * 2);
+  padding: calc(var(--espacio) * 2);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-left: 6px solid var(--color-primario);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+/* clamp: el título se achica en celulares y crece en pantallas grandes */
+.encabezado h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.encabezado__subtitulo {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+/* ---------- 7. Footer ---------- */
+.footer {
+  padding-block: calc(var(--espacio) * 2) var(--espacio);
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+}
+
+/* Dos columnas en escritorio; en celular pasan a una (ver sección 8) */
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(var(--espacio) * 2);
+}
+
+.footer h2 {
+  font-size: 1rem;
+  color: var(--color-texto);
+}
+
+.footer__enlaces {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__creditos {
+  margin: calc(var(--espacio) * 1.5) 0 0;
+  padding-top: var(--espacio);
+  font-size: 0.85rem;
+  text-align: center;
+  border-top: 1px solid var(--color-borde);
+}
+
+/* ---------- 8. Responsive ---------- */
+/* Tablets y celulares: los enlaces bajan a una segunda fila y el footer usa una columna */
+@media (max-width: 768px) {
+  .navbar__contenido {
+    padding-block: 0.75rem;
+  }
+
+  .navbar__enlaces {
+    order: 3; /* queda después de la marca y del botón de tema */
+    justify-content: center;
+    width: 100%;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celulares pequeños: menos espacio y enlaces más compactos */
+@media (max-width: 480px) {
+  :root {
+    --espacio: 0.75rem;
+  }
+
+  .navbar__enlaces a {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .encabezado {
+    padding: calc(var(--espacio) * 1.5);
+  }
+}
