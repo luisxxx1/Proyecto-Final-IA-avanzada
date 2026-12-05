@@ -2,8 +2,9 @@
 // Todos los datos del perfil del equipo: textos, imagen, biografía y redes sociales.
 // Están separados de los componentes para poder editarlos sin tocar el código visual.
 
-// TODO: escribir el nombre de la carrera. Se usa en varios textos de abajo.
-const carrera = '[CARRERA]'
+// TODO: escribir el nombre de la carrera. Se usa en varios textos de abajo
+// y también en la sección "Estudios" de stack.js (por eso se exporta).
+export const carrera = '[CARRERA]'
 
 const perfil = {
   titulo: 'Portafolio académico',
@@ -36,7 +37,7 @@ const perfil = {
       icono: '👨‍💻',
       titulo: 'Luis Quiñones',
       texto:
-        'Trabaja en Claro y es fundador de SnakeDev, una startup de tecnología dedicada a la solución de problemas.',
+        'Trabaja como analista de sistemas en Claro y es fundador de SnakeDev, una startup que desarrolla software a la medida para negocios.',
     },
     {
       id: 'carlos',
