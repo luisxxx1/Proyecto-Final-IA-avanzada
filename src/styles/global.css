@@ -17,6 +17,7 @@
   --color-primario-suave: #dbeafe;
   --color-primario-texto: #ffffff; /* texto encima de un fondo primario (botones) */
   --color-borde: #e5e7eb;
+  --color-error: #b91c1c;
 
   /* Banner de la página de inicio (degradado de un color a otro) */
   --color-banner-inicio: #1d4ed8;
@@ -49,6 +50,7 @@
   --color-primario-suave: #1e3a5f;
   --color-primario-texto: #0f172a; /* el primario es claro, así que el texto va oscuro */
   --color-borde: #334155;
+  --color-error: #f87171;
   --color-banner-inicio: #1e3a8a;
   --color-banner-fin: #172554;
   --color-banner-texto: #f8fafc;
@@ -247,7 +249,7 @@ button:focus-visible {
   border-top: 1px solid var(--color-borde);
 }
 
-/* Dos columnas en escritorio; en celular pasan a una (ver sección 13) */
+/* Dos columnas en escritorio; en celular pasan a una (ver sección 18) */
 .footer__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -454,7 +456,278 @@ button:focus-visible {
   height: 1rem;
 }
 
-/* ---------- 13. Responsive ---------- */
+/* ---------- 13. Filtros de proyectos (Filtros) ---------- */
+/* Tres columnas: select, campo de texto y botones */
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--espacio);
+  align-items: end;
+  margin-bottom: calc(var(--espacio) * 1.5);
+  padding: calc(var(--espacio) * 1.25);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.filtros__campo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.filtros__campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Campos con los colores del tema (por defecto el navegador los deja blancos) */
+.filtros select,
+.filtros input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.filtros select:focus-visible,
+.filtros input:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 1px;
+}
+
+.filtros__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Misma altura que los campos, para que botones y campos queden alineados */
+.filtros__botones .boton {
+  height: 2.75rem;
+  padding-block: 0;
+}
+
+/* ---------- 14. Tarjetas de proyecto (ProjectCard) ---------- */
+.proyectos__resumen {
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+/* auto-fill: tantas columnas como quepan, mínimo 280px cada una */
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--espacio);
+}
+
+/* flex en columna para que el botón quede siempre abajo, aunque el texto sea corto */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--espacio) * 1.25);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.project-card__etiquetas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.project-card__anio {
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.project-card h3 {
+  font-size: 1.15rem;
+}
+
+.project-card__descripcion {
+  color: var(--color-texto-suave);
+}
+
+.project-card__tecnologia {
+  font-size: 0.95rem;
+}
+
+/* margin-top: auto empuja el botón al fondo de la tarjeta */
+.project-card .boton {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+}
+
+/* Etiqueta tipo "píldora" para la categoría */
+.etiqueta {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primario);
+  background-color: var(--color-primario-suave);
+  border-radius: 999px;
+}
+
+/* ---------- 15. Paginación (Paginacion) ---------- */
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: calc(var(--espacio) * 2);
+}
+
+.paginacion__boton {
+  min-width: 2.5rem;
+  padding: 0.5rem 0.8rem;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition:
+    border-color var(--transicion),
+    color var(--transicion);
+}
+
+.paginacion__boton:hover:not(:disabled) {
+  color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+/* Página actual resaltada */
+.paginacion__boton--activo {
+  font-weight: 700;
+  color: var(--color-primario-texto);
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.paginacion__boton--activo:hover:not(:disabled) {
+  color: var(--color-primario-texto);
+}
+
+/* Botón desactivado (Anterior en la página 1, Siguiente en la última) */
+.paginacion__boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ---------- 16. Panel lateral (Sidebar) ---------- */
+/* <dialog> sale centrado por defecto; lo pegamos al borde derecho y a toda la altura */
+.sidebar {
+  width: min(420px, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: none;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Fondo oscuro detrás del panel (lo dibuja el navegador al usar showModal) */
+.sidebar::backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+/* Al abrirse, el panel entra deslizándose desde la derecha */
+.sidebar[open] {
+  animation: entrar-desde-derecha 0.25s ease-out;
+}
+
+@keyframes entrar-desde-derecha {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Ocupa todo el panel: así un clic en el panel nunca cuenta como "clic fuera" */
+.sidebar__contenido {
+  height: 100%;
+  padding: calc(var(--espacio) * 1.5);
+  overflow-y: auto;
+}
+
+.sidebar__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio);
+  margin-bottom: calc(var(--espacio) * 1.5);
+  padding-bottom: var(--espacio);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.sidebar__cabecera h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.sidebar__cerrar {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  color: var(--color-texto);
+  background-color: transparent;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.sidebar__cerrar:hover {
+  color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.sidebar__atributos {
+  display: grid;
+  gap: var(--espacio);
+  margin: 0;
+}
+
+/* dt = etiqueta pequeña en mayúsculas; dd = valor */
+.sidebar__atributos dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.sidebar__atributos dd {
+  margin: 0.15rem 0 0;
+}
+
+/* ---------- 17. Mensajes de estado (cargando, sin resultados, error) ---------- */
+.estado {
+  padding: calc(var(--espacio) * 2);
+  text-align: center;
+  color: var(--color-texto-suave);
+  background-color: var(--color-superficie);
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.estado--error {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+/* ---------- 18. Responsive ---------- */
 /* Tablets y celulares: los enlaces bajan a una segunda fila y el footer usa una columna */
 @media (max-width: 768px) {
   .navbar__contenido {
@@ -485,6 +758,11 @@ button:focus-visible {
   .perfil__acciones {
     justify-content: center;
   }
+
+  /* Filtros uno debajo del otro */
+  .filtros {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Celulares pequeños: menos espacio y enlaces más compactos */
@@ -506,5 +784,28 @@ button:focus-visible {
   .perfil__acciones .boton {
     width: 100%;
     text-align: center;
+  }
+
+  /* Botones de filtros repartidos en dos mitades iguales */
+  .filtros__botones .boton {
+    flex: 1;
+    padding-inline: 0.5rem;
+  }
+
+  /* Paginación más compacta para que quepa en una sola fila */
+  .paginacion {
+    gap: 0.35rem;
+  }
+
+  .paginacion__boton {
+    min-width: 2.25rem;
+    padding: 0.45rem 0.6rem;
+  }
+}
+
+/* Si el usuario pidió en su sistema reducir animaciones, el panel aparece sin deslizarse */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar[open] {
+    animation: none;
   }
 }
