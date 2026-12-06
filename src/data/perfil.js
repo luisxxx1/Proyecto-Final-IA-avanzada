@@ -43,7 +43,7 @@ const perfil = {
       id: 'carlos',
       icono: '💼',
       titulo: 'Carlos Camacho',
-      texto: 'Trabaja en Carvajal como Analista de Sistemas.',
+      texto: 'Trabaja como analista de sistemas nivel 2 en Carvajal donde aporta sus conocimientos de desarrollo para mejorar los procesos de la operación.',
     },
     {
       id: 'formacion',
