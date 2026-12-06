@@ -102,10 +102,10 @@ export const experiencias = [
   {
     id: 'carlos-carvajal',
     persona: 'Carlos Camacho',
-    cargo: '[CARGO]',
+    cargo: 'Analista de sistemas',
     empresa: 'Carvajal',
     periodo: '[AÑO DE INICIO] – Actualidad',
-    descripcion: '[Describir las funciones principales en Carvajal y las tecnologías que usa.]',
+    descripcion: 'Trabaja como analista de sistemas en Carvajal.',
   },
   {
     id: 'luis-claro',

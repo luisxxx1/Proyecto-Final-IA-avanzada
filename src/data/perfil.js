@@ -2,7 +2,7 @@
 // Todos los datos del perfil del equipo: textos, imagen, biografía y redes sociales.
 // Están separados de los componentes para poder editarlos sin tocar el código visual.
 
-// TODO: escribir el nombre de la carrera. Se usa en varios textos de abajo
+// Nombre de la carrera. Se usa en varios textos de abajo
 // y también en la sección "Estudios" de stack.js (por eso se exporta).
 export const carrera = 'Tecnologia en Sistemas de Información'
 

@@ -1057,6 +1057,110 @@ button:focus-visible {
   border-radius: var(--radio);
 }
 
+/* ---------- 20d. Carrusel (Propuesta) ---------- */
+.carrusel {
+  padding: calc(var(--espacio) * 2) var(--espacio) var(--espacio);
+  text-align: center;
+  color: var(--color-banner-texto);
+  background: linear-gradient(135deg, var(--color-banner-inicio), var(--color-banner-fin));
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+/* Altura mínima fija: así los botones no saltan cuando cambia el largo del texto */
+.carrusel__diapositiva {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  max-width: 640px;
+  margin-inline: auto;
+  animation: carrusel-entrada 0.4s ease;
+}
+
+.carrusel__diapositiva h3 {
+  margin: 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.carrusel__diapositiva p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.carrusel__icono {
+  font-size: 2.75rem;
+}
+
+/* Entrada suave de cada diapositiva */
+@keyframes carrusel-entrada {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.carrusel__controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio);
+  margin-top: var(--espacio);
+}
+
+.carrusel__flecha {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-banner-texto);
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transition: background-color var(--transicion);
+}
+
+.carrusel__flecha:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.carrusel__indicadores {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.carrusel__punto {
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: none;
+  border-radius: 999px;
+  transition:
+    width var(--transicion),
+    background-color var(--transicion);
+}
+
+/* El punto activo se alarga y se pone blanco */
+.carrusel__punto--activo {
+  width: 1.75rem;
+  background-color: var(--color-banner-texto);
+}
+
+.carrusel button:focus-visible {
+  outline-color: var(--color-banner-texto);
+}
+
+.propuesta__accion {
+  margin-top: calc(var(--espacio) * 1.5);
+  text-align: center;
+}
+
 /* ---------- 21. Responsive ---------- */
 /* Tablets y celulares: los enlaces bajan a una segunda fila y el footer usa una columna */
 @media (max-width: 768px) {
@@ -1147,7 +1251,8 @@ button:focus-visible {
 
 /* Si el usuario pidió en su sistema reducir animaciones, el panel aparece sin deslizarse */
 @media (prefers-reduced-motion: reduce) {
-  .sidebar[open] {
+  .sidebar[open],
+  .carrusel__diapositiva {
     animation: none;
   }
 }
