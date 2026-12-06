@@ -17,6 +17,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Configuración local de Claude Code (servidor de vista previa)
+.claude/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
