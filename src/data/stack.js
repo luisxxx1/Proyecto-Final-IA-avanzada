@@ -91,28 +91,27 @@ export const herramientasIA = [
 export const estudios = {
   institucion: `${perfil.institucion.nombre} (${perfil.institucion.sigla})`,
   carrera,
-  // TODO: escribir el semestre actual.
-  semestre: '[SEMESTRE]',
+  semestre: '7',
 }
 
 // ---------- Experiencia laboral (timeline) ----------
 // Se muestran en el mismo orden de este arreglo.
-// TODO: cambiar los textos entre corchetes por los cargos, fechas y funciones reales.
 export const experiencias = [
   {
     id: 'carlos-carvajal',
     persona: 'Carlos Camacho',
     cargo: 'Analista de sistemas',
     empresa: 'Carvajal',
-    periodo: '[AÑO DE INICIO] – Actualidad',
-    descripcion: 'Trabaja como analista de sistemas en Carvajal.',
+    periodo: '2023 – Actualidad',
+    descripcion:
+      'Inició como técnico en sistemas de nivel 1 en impresión y luego ascendió a analista de sistemas en Carvajal. Se desempeña como soporte de nivel 2: gestiona el inventario y los suministros de impresión, y administra los tickets atendidos por los técnicos de nivel 1.',
   },
   {
     id: 'luis-claro',
     persona: 'Luis Jimenez',
     cargo: 'Analista de sistemas',
     empresa: 'Claro',
-    periodo: '[AÑO DE INICIO] – Actualidad',
+    periodo: '2026 – Actualidad',
     descripcion: 'Trabaja como analista de sistemas en Claro, empresa de telecomunicaciones.',
   },
   {
@@ -120,7 +119,7 @@ export const experiencias = [
     persona: 'Luis Jimenez',
     cargo: 'Fundador',
     empresa: 'SnakeDev',
-    periodo: '[AÑO DE FUNDACIÓN] – Actualidad',
+    periodo: '2025 – Actualidad',
     descripcion:
       'Fundó SnakeDev, una startup que desarrolla soluciones de software a la medida, adaptadas a las necesidades de cada negocio.',
   },

@@ -66,15 +66,15 @@ const perfil = {
     {
       nombre: 'Luis Jimenez',
       redes: [
-        { red: 'github', url: '#' },
-        { red: 'linkedin', url: '#' },
+        { red: 'github', url: 'https://github.com/luisxxx1' },
+        { red: 'linkedin', url: 'https://www.linkedin.com/in/luis-fernando-jim%C3%A9nez-qui%C3%B1ones-6966b6326/' },
       ],
     },
     {
       nombre: 'Carlos Camacho',
       redes: [
-        { red: 'github', url: '#' },
-        { red: 'linkedin', url: '#' },
+        { red: 'github', url: 'https://github.com/cardancam' },
+        { red: 'linkedin', url: 'https://www.linkedin.com/in/carlos-camacho-1ab108353/' },
       ],
     },
   ],
