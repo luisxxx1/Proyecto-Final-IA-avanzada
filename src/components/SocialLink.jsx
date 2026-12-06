@@ -41,7 +41,7 @@ export default function SocialLink({ red, url, persona, compacto = false }) {
       href={url}
       target={esExterno ? '_blank' : undefined}
       rel={esExterno ? 'noopener noreferrer' : undefined}
-      // Prop "persona": el lector de pantalla dirá, por ejemplo, "GitHub de Luis Quiñones".
+      // Prop "persona": el lector de pantalla dirá, por ejemplo, "GitHub de Luis Jimenez".
       aria-label={`${datos.etiqueta} de ${persona}`}
     >
       {/* currentColor: el ícono toma el mismo color del texto, también en tema oscuro */}

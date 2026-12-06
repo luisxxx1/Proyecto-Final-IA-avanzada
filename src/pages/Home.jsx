@@ -15,7 +15,7 @@ export default function Home() {
   // Sacamos de perfil.js solo lo que usa esta página.
   const { tituloBanner, lema, equipo, acciones, biografia, autores } = perfil
 
-  // "Luis Quiñones & Carlos Valencia", armado a partir de la lista de autores.
+  // "Luis Jimenez & Carlos Camacho", armado a partir de la lista de autores.
   const nombres = autores.map((autor) => autor.nombre).join(' & ')
 
   return (

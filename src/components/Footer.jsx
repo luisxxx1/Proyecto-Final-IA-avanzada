@@ -8,7 +8,7 @@ import SocialLink from './SocialLink.jsx'
 export default function Footer() {
   const { autores, institucion, anio } = perfil
 
-  // Une los nombres: "Luis Quiñones y Carlos Valencia".
+  // Une los nombres: "Luis Jimenez y Carlos Camacho".
   const nombres = autores.map((autor) => autor.nombre).join(' y ')
 
   return (

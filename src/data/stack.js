@@ -101,7 +101,7 @@ export const estudios = {
 export const experiencias = [
   {
     id: 'carlos-carvajal',
-    persona: 'Carlos Valencia',
+    persona: 'Carlos Camacho',
     cargo: '[CARGO]',
     empresa: 'Carvajal',
     periodo: '[AÑO DE INICIO] – Actualidad',
@@ -109,7 +109,7 @@ export const experiencias = [
   },
   {
     id: 'luis-claro',
-    persona: 'Luis Quiñones',
+    persona: 'Luis Jimenez',
     cargo: 'Analista de sistemas',
     empresa: 'Claro',
     periodo: '[AÑO DE INICIO] – Actualidad',
@@ -117,7 +117,7 @@ export const experiencias = [
   },
   {
     id: 'luis-snakedev',
-    persona: 'Luis Quiñones',
+    persona: 'Luis Jimenez',
     cargo: 'Fundador',
     empresa: 'SnakeDev',
     periodo: '[AÑO DE FUNDACIÓN] – Actualidad',

@@ -4,14 +4,14 @@
 
 // TODO: escribir el nombre de la carrera. Se usa en varios textos de abajo
 // y también en la sección "Estudios" de stack.js (por eso se exporta).
-export const carrera = '[CARRERA]'
+export const carrera = 'Tecnologia en Sistemas de Información'
 
 const perfil = {
   titulo: 'Portafolio académico',
   anio: 2026,
 
   // Banner de la página de inicio.
-  tituloBanner: 'Portafolio Luis Quiñones & Carlos Valencia',
+  tituloBanner: 'Portafolio Luis Jimenez & Carlos Camacho',
   lema: 'Estudiantes de la UNIAJC · Desarrollo de software e inteligencia artificial',
 
   // Sección de perfil: imagen y descripción del equipo.
@@ -19,7 +19,7 @@ const perfil = {
   // TODO: reemplazar el placeholder por una foto real del equipo.
   equipo: {
     imagen: '/img/perfil-equipo.svg',
-    imagenAlt: 'Ilustración provisional del equipo: Luis Quiñones y Carlos Valencia',
+    imagenAlt: 'Ilustración provisional del equipo: Luis Jimenez y Carlos Camacho',
     descripcion: `Somos dos estudiantes de ${carrera} en la UNIAJC que combinamos el estudio con el trabajo en la industria. En este portafolio reunimos nuestros proyectos, las tecnologías que usamos y nuestra propuesta de proyecto final, que incluye un chat con inteligencia artificial.`,
   },
 
@@ -35,15 +35,15 @@ const perfil = {
     {
       id: 'luis',
       icono: '👨‍💻',
-      titulo: 'Luis Quiñones',
+      titulo: 'Luis Jimenez',
       texto:
         'Trabaja como analista de sistemas en Claro y es fundador de SnakeDev, una startup que desarrolla software a la medida para negocios.',
     },
     {
       id: 'carlos',
       icono: '💼',
-      titulo: 'Carlos Valencia',
-      texto: 'Trabaja en Carvajal.',
+      titulo: 'Carlos Camacho',
+      texto: 'Trabaja en Carvajal como Analista de Sistemas.',
     },
     {
       id: 'formacion',
@@ -64,14 +64,14 @@ const perfil = {
   // TODO: cambiar cada "#" por la URL real del perfil.
   autores: [
     {
-      nombre: 'Luis Quiñones',
+      nombre: 'Luis Jimenez',
       redes: [
         { red: 'github', url: '#' },
         { red: 'linkedin', url: '#' },
       ],
     },
     {
-      nombre: 'Carlos Valencia',
+      nombre: 'Carlos Camacho',
       redes: [
         { red: 'github', url: '#' },
         { red: 'linkedin', url: '#' },

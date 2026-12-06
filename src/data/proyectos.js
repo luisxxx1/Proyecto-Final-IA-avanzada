@@ -2,7 +2,7 @@
 // Lista de proyectos que muestra la página Proyectos.
 // Todos los objetos tienen los mismos 8 atributos para que la página pueda tratarlos igual:
 //   id, nombre, descripcion, tecnologia, categoria, anio, autor, urlRepositorio.
-// "autor" solo puede ser 'Luis Quiñones', 'Carlos Valencia' o 'Equipo'.
+// "autor" solo puede ser 'Luis Jimenez', 'Carlos Camacho' o 'Equipo'.
 // Los proyectos de SnakeDev llevan el prefijo "SnakeDev ·" en el nombre.
 // TODO: ajustar los proyectos de ejemplo y cambiar cada "#" por la URL real del repositorio.
 
@@ -15,7 +15,7 @@ const proyectos = [
     tecnologia: 'Java / Spring Boot',
     categoria: 'Backend',
     anio: 2024,
-    autor: 'Carlos Valencia',
+    autor: 'Carlos Camacho',
     urlRepositorio: '#',
   },
   {
@@ -26,7 +26,7 @@ const proyectos = [
     tecnologia: 'React + Spring Boot',
     categoria: 'Full Stack',
     anio: 2025,
-    autor: 'Luis Quiñones',
+    autor: 'Luis Jimenez',
     urlRepositorio: '#',
   },
   {
@@ -58,7 +58,7 @@ const proyectos = [
     tecnologia: 'React',
     categoria: 'Frontend',
     anio: 2025,
-    autor: 'Carlos Valencia',
+    autor: 'Carlos Camacho',
     urlRepositorio: '#',
   },
   {
@@ -79,7 +79,7 @@ const proyectos = [
     tecnologia: 'React',
     categoria: 'Frontend',
     anio: 2024,
-    autor: 'Luis Quiñones',
+    autor: 'Luis Jimenez',
     urlRepositorio: '#',
   },
   {
@@ -100,7 +100,7 @@ const proyectos = [
     tecnologia: 'Java / Spring Boot',
     categoria: 'API REST',
     anio: 2025,
-    autor: 'Luis Quiñones',
+    autor: 'Luis Jimenez',
     urlRepositorio: '#',
   },
   {
@@ -111,7 +111,7 @@ const proyectos = [
     tecnologia: 'JavaScript',
     categoria: 'Frontend',
     anio: 2023,
-    autor: 'Carlos Valencia',
+    autor: 'Carlos Camacho',
     urlRepositorio: '#',
   },
   {
@@ -131,7 +131,7 @@ const proyectos = [
     tecnologia: 'Java / Spring Boot',
     categoria: 'Backend',
     anio: 2025,
-    autor: 'Luis Quiñones',
+    autor: 'Luis Jimenez',
     urlRepositorio: '#',
   },
   {
@@ -142,7 +142,7 @@ const proyectos = [
     tecnologia: 'PostgreSQL',
     categoria: 'Base de datos',
     anio: 2024,
-    autor: 'Carlos Valencia',
+    autor: 'Carlos Camacho',
     urlRepositorio: '#',
   },
   {
@@ -152,7 +152,7 @@ const proyectos = [
     tecnologia: 'Python',
     categoria: 'Inteligencia Artificial',
     anio: 2026,
-    autor: 'Carlos Valencia',
+    autor: 'Carlos Camacho',
     urlRepositorio: '#',
   },
   {
@@ -162,7 +162,7 @@ const proyectos = [
     tecnologia: 'Node.js / Express',
     categoria: 'API REST',
     anio: 2024,
-    autor: 'Carlos Valencia',
+    autor: 'Carlos Camacho',
     urlRepositorio: '#',
   },
   {
@@ -182,7 +182,7 @@ const proyectos = [
     tecnologia: 'Java / Spring Boot',
     categoria: 'Backend',
     anio: 2026,
-    autor: 'Luis Quiñones',
+    autor: 'Luis Jimenez',
     urlRepositorio: '#',
   },
   {
@@ -192,7 +192,7 @@ const proyectos = [
     tecnologia: 'MySQL',
     categoria: 'Base de datos',
     anio: 2023,
-    autor: 'Luis Quiñones',
+    autor: 'Luis Jimenez',
     urlRepositorio: '#',
   },
   {
@@ -202,7 +202,7 @@ const proyectos = [
     tecnologia: 'React',
     categoria: 'Frontend',
     anio: 2023,
-    autor: 'Luis Quiñones',
+    autor: 'Luis Jimenez',
     urlRepositorio: '#',
   },
   {
@@ -224,7 +224,7 @@ const proyectos = [
     tecnologia: 'Python',
     categoria: 'Inteligencia Artificial',
     anio: 2026,
-    autor: 'Luis Quiñones',
+    autor: 'Luis Jimenez',
     urlRepositorio: '#',
   },
   {
@@ -234,7 +234,7 @@ const proyectos = [
     tecnologia: 'React + Spring Boot',
     categoria: 'Full Stack',
     anio: 2026,
-    autor: 'Carlos Valencia',
+    autor: 'Carlos Camacho',
     urlRepositorio: '#',
   },
 ]
